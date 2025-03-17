@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Command Injection Challenge - Levels</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .level-card {
+            background-color: white;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .level-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .level-title {
+            margin: 0;
+            color: #3498db;
+        }
+        
+        .level-badge {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+        
+        .level-easy {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .level-medium {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .level-hard {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .level-card p {
+            margin-bottom: 15px;
+        }
+        
+        .button-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .level-button {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .level-button:hover {
+            background-color: #2980b9;
+        }
+        
+        .flag-verification {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        #flag-result {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Command Injection Challenge</h1>
+            <p class="subtitle">Select a difficulty level to begin</p>
+        </header>
+        
+        <main>
+            <div class="level-card">
+                <div class="level-header">
+                    <h2 class="level-title">Level 1</h2>
+                    <span class="level-badge level-easy">Easy</span>
+                </div>
+                <p>This level has no protection against command injection. Perfect for beginners to understand the basic vulnerability.</p>
+                <div class="button-container">
+                    <a href="level1.html" class="level-button">Start Level 1</a>
+                </div>
+            </div>
+            
+            <div class="level-card">
+                <div class="level-header">
+                    <h2 class="level-title">Level 2</h2>
+                    <span class="level-badge level-medium">Medium</span>
+                </div>
+                <p>This level includes some basic protections, but they can be bypassed with the right techniques. Some characters are filtered, but not all.</p>
+                <div class="button-container">
+                    <a href="level2.html" class="level-button">Start Level 2</a>
+                </div>
+            </div>
+            
+            <div class="level-card">
+                <div class="level-header">
+                    <h2 class="level-title">Level 3</h2>
+                    <span class="level-badge level-hard">Hard</span>
+                </div>
+                <p>This level implements proper security measures. The challenge is to determine if the protection is truly effective or if there's still a way to exploit it.</p>
+                <div class="button-container">
+                    <a href="level3.html" class="level-button">Start Level 3</a>
+                </div>
+            </div>
+            
+            <div class="flag-verification">
+                <h2>Submit Flag</h2>
+                <p>Found the flag? Submit it here to verify:</p>
+                <div class="input-group">
+                    <input type="text" id="flag-input" placeholder="CTF{...}">
+                    <button id="verify-button">Verify Flag</button>
+                </div>
+                <div id="flag-result"></div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Command Injection Challenge v1.0 | &copy; 2025 CTF Challenge</p>
+            <p><a href="/">Back to Home</a></p>
+        </footer>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const flagInput = document.getElementById('flag-input');
+            const verifyButton = document.getElementById('verify-button');
+            const flagResult = document.getElementById('flag-result');
+            
+            verifyButton.addEventListener('click', async function() {
+                const flag = flagInput.value.trim();
+                
+                if (!flag) {
+                    flagResult.textContent = 'Please enter a flag';
+                    flagResult.className = 'error';
+                    flagResult.style.display = 'block';
+                    return;
+                }
+                
+                try {
+                    const response = await fetch('/api/verify-flag', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ flag })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    flagResult.textContent = data.message;
+                    flagResult.className = data.success ? 'success' : 'error';
+                    flagResult.style.display = 'block';
+                    
+                } catch (error) {
+                    console.error('Error:', error);
+                    flagResult.textContent = 'Failed to verify flag. Please try again.';
+                    flagResult.className = 'error';
+                    flagResult.style.display = 'block';
+                }
+            });
+            
+            flagInput.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    verifyButton.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
