@@ -1,0 +1,276 @@
+[
+    {
+        "name": "Premium Travel Card",
+        "logo": "VISA",
+        "details": "Earn 3x points on travel and dining, 1x on all other purchases",
+        "features": [
+            "$300 annual travel credit",
+            "Priority boarding",
+            "No foreign transaction fees"
+        ]
+    },
+    {
+        "name": "Cash Back Plus",
+        "logo": "AMEX",
+        "details": "5% cash back on groceries, 3% on gas, 1% on everything else",
+        "gradient": "#e74c3c, #c0392b",
+        "features": [
+            "$200 sign-up bonus",
+            "No annual fee",
+            "Extended warranty"
+        ]
+    },
+    {
+        "name": "Student Starter",
+        "logo": "MC",
+        "details": "Perfect for students building credit history",
+        "gradient": "#27ae60, #16a085",
+        "features": [
+            "1.5% cash back on all purchases",
+            "No credit history required",
+            "Free credit score monitoring"
+        ]
+    },
+    {
+        "name": "Business Elite",
+        "logo": "VISA",
+        "details": "Designed for business owners with premium benefits",
+        "gradient": "#9b59b6, #8e44ad",
+        "features": [
+            "4x points on business expenses",
+            "Employee cards at no cost",
+            "Airport lounge access"
+        ]
+    },
+    {
+        "name": "Platinum Rewards",
+        "logo": "AMEX",
+        "details": "Luxury card with exclusive benefits and concierge service",
+        "gradient": "#f39c12, #d35400",
+        "features": [
+            "$550 annual travel credit",
+            "Global Entry/TSA Pre✓® fee credit",
+            "Premium hotel status"
+        ]
+    },
+    {
+        "name": "Secured Builder",
+        "logo": "MC",
+        "details": "Rebuild or establish your credit with this secured card",
+        "gradient": "#34495e, #2c3e50",
+        "features": [
+            "Reports to all three bureaus",
+            "Refundable security deposit",
+            "Potential to upgrade"
+        ]
+    },
+    {
+        "name": "CreditCard9000",
+        "logo": "C9",
+        "details": "Its free money, worry about your loans when the time comes",
+        "gradient": "#47495e, #8c3e50",
+        "features": [
+            "Free money",
+            "Just buy that Lamborghini!",
+            "15k? My card can afford that!"
+        ]
+    },
+    {
+        "name": "Debter",
+        "logo": "DD",
+        "details": "You WILL be in lifelong debt",
+        "gradient": "#a39c12, #e35400",
+        "features": [
+            "Can't afford it",
+            "Can't afford it",
+            "Can't afford it"
+        ]
+    },
+    {
+        "name": "Crime Corp",
+        "logo": "Cr",
+        "details": "Perfect for not signing on",
+        "gradient": "#38de60, #26a085",
+        "features": [
+            "Don't press this",
+            "Wanted by the FBI",
+            "This is actually a money laundering scheme"
+        ]
+    },
+    {
+        "name": "Infinite Black",
+        "logo": "IB",
+        "details": "For those who want everything with no limits",
+        "gradient": "#000000, #333333",
+        "features": [
+            "Unlimited cash back",
+            "24/7 concierge service",
+            "Private jet discounts"
+        ]
+    },
+    {
+        "name": "Gamer's Choice",
+        "logo": "GC",
+        "details": "Earn points on gaming purchases and subscriptions",
+        "gradient": "#772ce8, #1a1a2e",
+        "features": [
+            "5% back on gaming platforms",
+            "Free Twitch/YouTube Premium",
+            "Exclusive in-game content"
+        ]
+    },
+    {
+        "name": "Eco Warrior",
+        "logo": "EW",
+        "details": "Help the planet while you spend",
+        "gradient": "#4CAF50, #8BC34A",
+        "features": [
+            "Carbon offset with every purchase",
+            "2x points on eco-friendly products",
+            "Donates to environmental causes"
+        ]
+    },
+    {
+        "name": "Foodie's Delight",
+        "logo": "FD",
+        "details": "Maximize rewards on dining and groceries",
+        "gradient": "#FF5722, #E91E63",
+        "features": [
+            "6% back at restaurants",
+            "4% back at grocery stores",
+            "Free delivery subscriptions"
+        ]
+    },
+    {
+        "name": "Digital Nomad",
+        "logo": "DN",
+        "details": "Built for remote workers and travelers",
+        "gradient": "#2196F3, #00BCD4",
+        "features": [
+            "No ATM fees worldwide",
+            "Free coworking space access",
+            "Travel insurance included"
+        ]
+    },
+    {
+        "name": "Gold Reserve",
+        "logo": "GR",
+        "details": "Physical gold-backed credit card",
+        "gradient": "#FFD700, #D4AF37",
+        "features": [
+            "1% of spending converted to gold",
+            "Gold price protection",
+            "Bullion storage option"
+        ]
+    },
+    {
+        "name": "Crypto Max",
+        "logo": "CM",
+        "details": "Earn and spend cryptocurrency",
+        "gradient": "#673AB7, #9C27B0",
+        "features": [
+            "5% back in Bitcoin",
+            "0% foreign transaction fees",
+            "NFT marketplace discounts"
+        ]
+    },
+    {
+        "name": "Family Plus",
+        "logo": "FP",
+        "details": "Rewards for busy families",
+        "gradient": "#FF9800, #FF5722",
+        "features": [
+            "3% back on childcare",
+            "Free family travel insurance",
+            "Kids' activity discounts"
+        ]
+    },
+    {
+        "name": "Pandemic Special",
+        "logo": "PS",
+        "details": "For the new normal spending habits",
+        "gradient": "#607D8B, #9E9E9E",
+        "features": [
+            "10% back on streaming",
+            "5% back on home office",
+            "Free telemedicine"
+        ]
+    },
+    {
+        "name": "Mom's Basement Rewards",
+        "logo": "MB",
+        "details": "Perfect for aspiring professional gamers",
+        "gradient": "#FF69B4, #9370DB",
+        "features": [
+            "5% back on Hot Pockets purchases",
+            "Mom's signature required for approval",
+            "Late fees waived if you do the dishes"
+        ]
+    },
+    {
+        "name": "Fake It Til You Make It",
+        "logo": "FI",
+        "details": "The card that makes you look rich on Instagram",
+        "gradient": "#000000, #FFD700",
+        "features": [
+            "Free photoshoot with approved credit",
+            "Rent designer clothes for your posts",
+            "Automatic 'entrepreneur' bio generator"
+        ]
+    },
+        {
+        "name": "Offshore Banking Special",
+        "logo": "??",
+        "details": "Discreet financial solutions for private individuals",
+        "gradient": "#1a1a1a, #333333",
+        "features": [
+            "No paper trail guaranteed",
+            "Untraceable transactions",
+            "Automatic currency conversion to unmarked bills"
+        ]
+    },
+    {
+        "name": "Identity Optional",
+        "logo": "XX",
+        "details": "Approval requires no verification",
+        "gradient": "#660000, #990000",
+        "features": [
+            "No SSN needed",
+            "Works with any name you choose",
+            "Self-destructs if inspected"
+        ]
+    },
+    {
+        "name": "The Laundromat",
+        "logo": "$$",
+        "details": "Clean funds from questionable sources",
+        "gradient": "#003366, #0066cc",
+        "features": [
+            "Automatic transaction randomization",
+            "Plausible receipts generator",
+            "'Gift from relative' documentation"
+        ]
+    },
+    {
+        "name": "Politician's Privilege",
+        "logo": "PP",
+        "details": "For public servants with private interests",
+        "gradient": "#000066, #0000ff",
+        "features": [
+            "Expense reports write themselves",
+            "Lobbyist payment processing",
+            "Discreet offshore account linking"
+        ]
+    },
+    {
+        "name": "Witness Protection Plus",
+        "logo": "DE",
+        "details": "Financial products for people who don't exist",
+        "gradient": "#333333, #666666",
+        "features": [
+            "No credit history required",
+            "Biometric override available",
+            "Funds vanish when needed"
+        ]
+    }	
+]

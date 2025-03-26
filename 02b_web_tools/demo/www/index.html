@@ -184,7 +184,6 @@
     <header>
         <div class="logo">CreditCardFinder</div>
         <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
-        
     </header>
     
     <div class="search-container">
@@ -192,167 +191,95 @@
         <input type="text" class="search-bar" placeholder="Search for credit cards by name, rewards, or bank...">
     </div>
     
-    <div class="cards-container">
-        <!-- Card 1 -->
-        <div class="card">
-            <div class="card-header">
-                <div class="card-logo">VISA</div>
-            </div>
-            <div class="card-body">
-                <h3 class="card-name">Premium Travel Card</h3>
-                <p class="card-details">Earn 3x points on travel and dining, 1x on all other purchases</p>
-                <div class="card-features">
-                    <div class="feature">
-                        <span class="feature-icon">✓</span> $300 annual travel credit
-                    </div>
-                    <div class="feature">
-                        <span class="feature-icon">✓</span> Priority boarding
-                    </div>
-                    <div class="feature">
-                        <span class="feature-icon">✓</span> No foreign transaction fees
-                    </div>
-                </div>
-                <button class="apply-btn">Apply Now</button>
-            </div>
-        </div>
-        
-        <!-- Card 2 -->
-        <div class="card">
-            <div class="card-header" style="background: linear-gradient(45deg, #e74c3c, #c0392b);">
-                <div class="card-logo">AMEX</div>
-            </div>
-            <div class="card-body">
-                <h3 class="card-name">Cash Back Plus</h3>
-                <p class="card-details">5% cash back on groceries, 3% on gas, 1% on everything else</p>
-                <div class="card-features">
-                    <div class="feature">
-                        <span class="feature-icon">✓</span> $200 sign-up bonus
-                    </div>
-                    <div class="feature">
-                        <span class="feature-icon">✓</span> No annual fee
-                    </div>
-                    <div class="feature">
-                        <span class="feature-icon">✓</span> Extended warranty
-                    </div>
-                </div>
-                <button class="apply-btn">Apply Now</button>
-            </div>
-        </div>
-        
-        <!-- Card 3 -->
-        <div class="card">
-            <div class="card-header" style="background: linear-gradient(45deg, #27ae60, #16a085);">
-                <div class="card-logo">MC</div>
-            </div>
-            <div class="card-body">
-                <h3 class="card-name">Student Starter</h3>
-                <p class="card-details">Perfect for students building credit history</p>
-                <div class="card-features">
-                    <div class="feature">
-                        <span class="feature-icon">✓</span> 1.5% cash back on all purchases
-                    </div>
-                    <div class="feature">
-                        <span class="feature-icon">✓</span> No credit history required
-                    </div>
-                    <div class="feature">
-                        <span class="feature-icon">✓</span> Free credit score monitoring
-                    </div>
-                </div>
-                <button class="apply-btn">Apply Now</button>
-            </div>
-        </div>
-        
-        <!-- Card 4 -->
-        <div class="card">
-            <div class="card-header" style="background: linear-gradient(45deg, #9b59b6, #8e44ad);">
-                <div class="card-logo">VISA</div>
-            </div>
-            <div class="card-body">
-                <h3 class="card-name">Business Elite</h3>
-                <p class="card-details">Designed for business owners with premium benefits</p>
-                <div class="card-features">
-                    <div class="feature">
-                        <span class="feature-icon">✓</span> 4x points on business expenses
-                    </div>
-                    <div class="feature">
-                        <span class="feature-icon">✓</span> Employee cards at no cost
-                    </div>
-                    <div class="feature">
-                        <span class="feature-icon">✓</span> Airport lounge access
-                    </div>
-                </div>
-                <button class="apply-btn">Apply Now</button>
-            </div>
-        </div>
-        
-        <!-- Card 5 -->
-        <div class="card">
-            <div class="card-header" style="background: linear-gradient(45deg, #f39c12, #d35400);">
-                <div class="card-logo">AMEX</div>
-            </div>
-            <div class="card-body">
-                <h3 class="card-name">Platinum Rewards</h3>
-                <p class="card-details">Luxury card with exclusive benefits and concierge service</p>
-                <div class="card-features">
-                    <div class="feature">
-                        <span class="feature-icon">✓</span> $550 annual travel credit
-                    </div>
-                    <div class="feature">
-                        <span class="feature-icon">✓</span> Global Entry/TSA Pre✓® fee credit
-                    </div>
-                    <div class="feature">
-                        <span class="feature-icon">✓</span> Premium hotel status
-                    </div>
-                </div>
-                <button class="apply-btn">Apply Now</button>
-            </div>
-        </div>
-        
-        <!-- Card 6 -->
-        <div class="card">
-            <div class="card-header" style="background: linear-gradient(45deg, #34495e, #2c3e50);">
-                <div class="card-logo">MC</div>
-            </div>
-            <div class="card-body">
-                <h3 class="card-name">Secured Builder</h3>
-                <p class="card-details">Rebuild or establish your credit with this secured card</p>
-                <div class="card-features">
-                    <div class="feature">
-                        <span class="feature-icon">✓</span> Reports to all three bureaus
-                    </div>
-                    <div class="feature">
-                        <span class="feature-icon">✓</span> Refundable security deposit
-                    </div>
-                    <div class="feature">
-                        <span class="feature-icon">✓</span> Potential to upgrade
-                    </div>
-                </div>
-                <button class="apply-btn">Apply Now</button>
-            </div>
-        </div>
+    <div class="cards-container" id="cards-container">
+        <!-- Cards will be loaded here dynamically -->
     </div>
 
     <script>
-        // Simple search functionality
-        document.querySelector('.search-bar').addEventListener('input', function(e) {
-            const searchTerm = e.target.value.toLowerCase();
-            const cards = document.querySelectorAll('.card');
+        // Function to create a card element from card data
+        function createCardElement(card) {
+            const cardElement = document.createElement('div');
+            cardElement.className = 'card';
             
-            cards.forEach(card => {
-                const cardText = card.textContent.toLowerCase();
-                if (cardText.includes(searchTerm)) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        });
+            // Set gradient background if specified, otherwise use default
+            const headerStyle = card.gradient 
+                ? `style="background: linear-gradient(45deg, ${card.gradient});"`
+                : '';
+            
+            cardElement.innerHTML = `
+                <div class="card-header" ${headerStyle}>
+                    <div class="card-logo">${card.logo}</div>
+                </div>
+                <div class="card-body">
+                    <h3 class="card-name">${card.name}</h3>
+                    <p class="card-details">${card.details}</p>
+                    <div class="card-features">
+                        ${card.features.map(feature => `
+                            <div class="feature">
+                                <span class="feature-icon">✓</span> ${feature}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button class="apply-btn">Apply Now</button>
+                </div>
+            `;
+            
+            return cardElement;
+        }
 
-        // Apply button functionality
-        document.querySelectorAll('.apply-btn').forEach(button => {
-            button.addEventListener('click', function() {
-                const cardName = this.closest('.card').querySelector('.card-name').textContent;
-                alert(`Application for ${cardName} would begin here!`);
+        // Function to load cards from JSON file
+        async function loadCards() {
+            try {
+                const response = await fetch('deals.json');
+                if (!response.ok) {
+                    throw new Error('failed to load deals, please reverse the changes you just made they clearly dont work');
+                }
+                const cards = await response.json();
+                const container = document.getElementById('cards-container');
+                
+                // Clear existing cards
+                container.innerHTML = '';
+                
+                // Create and append card elements
+                cards.forEach(card => {
+                    const cardElement = createCardElement(card);
+                    container.appendChild(cardElement);
+                });
+                
+                // Add event listeners to new apply buttons
+                document.querySelectorAll('.apply-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const cardName = this.closest('.card').querySelector('.card-name').textContent;
+                        alert(`Application for ${cardName} would begin here!`);
+                    });
+                });
+            } catch (error) {
+                console.error('Error loading credit cards:', error);
+                document.getElementById('cards-container').innerHTML = `
+                    <p style="text-align: center; width: 100%; color: red;">
+                        Error loading credit cards. Please try again later.
+                    </p>
+                `;
+            }
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCards();
+            
+            // Search functionality
+            document.querySelector('.search-bar').addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                const cards = document.querySelectorAll('.card');
+                
+                cards.forEach(card => {
+                    const cardText = card.textContent.toLowerCase();
+                    if (cardText.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
             });
         });
     </script>
