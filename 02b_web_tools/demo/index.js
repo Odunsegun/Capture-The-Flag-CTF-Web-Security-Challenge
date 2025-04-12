@@ -13,13 +13,13 @@ app.post('/login', (req, res) => {
     }
 
     // If not detected, just login normally
-    const username = request.body.username;
-    const password = request.body.password;
+    const username = req.body.username;
+    const password = req.body.password;
 
     if (username === 'admin' && password === '12345') {
-        response.sendFile(__dirname + '/www/admin/secrets.txt');
+        res.sendFile(__dirname + '/www/admin/secrets.txt');
     } else {
-        response.status(401).send('Login incorrect');
+        res.status(401).send('Login incorrect');
     }
 });
 
