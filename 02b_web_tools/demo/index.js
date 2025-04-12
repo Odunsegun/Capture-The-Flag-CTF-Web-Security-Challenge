@@ -1,9 +1,11 @@
 const express = require('express');
 const app = express();
 const port = 9000;
+const cookieParser = require('cookie-parser');
 
 app.use(express.static('www'));
-app.use(express.urlencoded({extended: false}));
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
 
 const DEBUG_TOKEN = 'xoijasofubeurtybw1237935787543'
 
@@ -15,7 +17,8 @@ app.get('/debug', (req, res) => {
 
 app.post('/login', (req, res) => {
     // Intentional insecure logic: If the override header is detected, the app will bypass authentication
-    if (req.headers['x-http-method-override']) {
+    if (req.query.debugToken && req.query.debugToken === DEBUG_TOKEN && req.headers['x-http-method-override']) {
+        res.cookie('admin', 'true', { httpOnly: true }); //setting a cookie to simulate admin authentication
         console.log("HTTP Method Override detected. Bypassing authentication.");
         return res.sendFile(__dirname + '/www/admin/secrets.txt')
     }
