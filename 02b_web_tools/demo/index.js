@@ -15,7 +15,15 @@ app.post('/login', (request, response) => {
         response.status(401).send('Login incorrect');
     }
 });
-
+app.post('/redeem-vault', (req, res) => {
+    const token = req.body.token;
+    const header = req.headers['x-auth'];
+    if (token === 'ava-vip-777' && header === 'internal-verified') {
+        res.send("Final Flag: CTF{vault_access_granted}");
+    } else {
+        res.status(403).send("Invalid access");
+    }
+});
 app.listen(port, () => {
     console.log(`Listening on port ${port}.`)
 });

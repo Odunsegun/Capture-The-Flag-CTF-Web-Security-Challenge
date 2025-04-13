@@ -1,0 +1,40 @@
+[
+  {
+    "name": "Ava Smith",
+    "email": "ava@email.com",
+    "card": "Platinum",
+    "vaultToken": "ava-vip-777"
+  },
+  {
+    "name": "John Davis",
+    "email": "john.d@company.net",
+    "card": "Business Elite",
+    "vaultToken": "john-elite-542"
+  },
+  {
+    "name": "Maria Rodriguez",
+    "email": "maria.r@university.edu",
+    "card": "Student Starter",
+    "vaultToken": "maria-student-108"
+  },
+  {
+    "name": "Thomas Wilson",
+    "email": "t.wilson@example.org",
+    "card": "Everyday Cash",
+    "vaultToken": "thomas-cash-349"
+  },
+  {
+    "name": "Sarah Lee",
+    "email": "sarah.lee@tech.io",
+    "card": "Platinum",
+    "vaultToken": "sarah-vip-621"
+  },
+  {
+    "name": "Admin User",
+    "email": "admin@cardcompany.com",
+    "card": "Developer Access",
+    "vaultToken": "admin-master-999",
+    "secretFlag": "c2VjcmV0X2ZsYWdfcGFzc3dvcmQ=",
+    "note": "Use X-Auth: internal-verified header with this token"
+  }
+]

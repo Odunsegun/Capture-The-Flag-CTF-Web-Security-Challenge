@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vault Access - Credit Card Finder</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .login-btn {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .login-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .vault-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .vault-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 28px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        .vault-content {
+            margin-bottom: 30px;
+        }
+        
+        .vault-note {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            margin-bottom: 20px;
+        }
+        
+        code {
+            background-color: #f5f5f5;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+            color: #e74c3c;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #2ecc71;
+            margin-right: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+            
+            .vault-container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Credit Card Finder</div>
+        <button class="login-btn">Admin Login</button>
+    </header>
+    
+    <div class="vault-container">
+        <h1 class="vault-title"><span class="status-indicator"></span> Internal Vault Preview</h1>
+        
+        <div class="vault-content">
+            <div class="vault-note">
+                <p><strong>Developer Note:</strong> This is a pre-release preview page used for syncing new users.</p>
+                <p>Client-side fallback available at: <code>/vault/users.json</code></p>
+                <p>Last updated: April 10, 2025 - <strong>TESTING ONLY</strong></p>
+            </div>
+            
+            <h3>Active Development Tasks:</h3>
+            <ul>
+                <li>Complete user data migration - 85%</li>
+                <li>Implement access control - <span style="color: #e74c3c;">NOT STARTED</span></li>
+                <li>Security review - <span style="color: #e74c3c;">NOT STARTED</span></li>
+                <li>Prepare production deployment - Scheduled for May 15, 2025</li>
+            </ul>
+            
+            <h3>Vault Status:</h3>
+            <p>Database connection: <span style="color: #2ecc71;">ONLINE</span></p>
+            <p>Sync service: <span style="color: #2ecc71;">ACTIVE</span></p>
+            <p>User records: <span style="color: #2ecc71;">LOADED</span></p>
+        </div>
+    </div>
+    
+    <!-- NOTE: This page is safe as long as nobody finds /vault/users.json or sees this comment. -->
+    
+    <script src="/debug/devlog.js"></script>
+</body>
+</html>
