@@ -34,6 +34,13 @@ app.post('/login', (req, res) => {
     }
 });
 
+app.get('/superadmin', (req, res) => {
+    if (req.cookies && req.cookies.admin === 'true') {
+        return res.send('Superadmin Flag FLAG{superadmin_flag}')
+    }
+    return res.status(403).send('Forbidden access, only admin can access this page')
+})
+
 app.listen(port, () => {
     console.log(`Listening on port ${port}.`)
 });
