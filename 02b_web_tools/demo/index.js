@@ -1,18 +1,36 @@
 const express = require('express');
 const app = express();
 const port = 9000;
+const cookieParser = require('cookie-parser');
 
 app.use(express.static('www'));
-app.use(express.urlencoded({extended: false}));
+app.use(express.urlencoded({ extended: false }));
+app.use(cookieParser());
 
-app.post('/login', (request, response) => {
-    const username = request.body.username;
-    const password = request.body.password;
+const DEBUG_TOKEN = 'secret_debug_token787822'
+
+// This route is hidden and not mentioned anywhere else, attacker must discocover it through fuzzing
+app.get('/debug', (req, res) => {
+    // Itentional vulnerablity: Debug token is hardcoded and exposed in the source code, but it should be securely stored in an environment variable and not sent in the response.
+    res.send(`Debug Token: ${DEBUG_TOKEN}`)
+})
+
+app.post('/login', (req, res) => {
+    // Intentional insecure logic: If the override header is detected, the app will bypass authentication
+    if (req.query.debugToken && req.query.debugToken === DEBUG_TOKEN && req.headers['x-http-method-override']) {
+        res.cookie('admin', 'true', { httpOnly: true }); //setting a cookie to simulate admin authentication
+        console.log("HTTP Method Override detected. Bypassing authentication.");
+        return res.sendFile(__dirname + '/www/admin/secrets.txt')
+    }
+
+    // If not detected, just login normally
+    const username = req.body.username;
+    const password = req.body.password;
 
     if (username === 'admin' && password === '12345') {
         response.sendFile(__dirname + '/www/hidden_dashboard.html');
     } else {
-        response.status(401).send('Login incorrect');
+        res.status(401).send('Login incorrect');
     }
 });
 
@@ -28,6 +46,12 @@ app.get('/logout', (request, response) => {
 app.get('/login', (request, response) => {
     response.sendFile(__dirname + '/www/login.html');
 });
+app.get('/superadmin', (req, res) => {
+    if (req.cookies && req.cookies.admin === 'true') {
+        return res.send('Superadmin Flag FLAG{superadmin_flag}')
+    }
+    return res.status(403).send('Forbidden access, only admin can access this page')
+})
 
 app.listen(port, () => {
     console.log(`Listening on port http://localhost:${port}.`)
