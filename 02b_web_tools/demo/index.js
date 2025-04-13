@@ -9,21 +9,21 @@ app.use(cookieParser());
 
 const DEBUG_TOKEN = 'secret_debug_token787822'
 
-// This route is hidden and not mentioned anywhere else, attacker must discocover it through fuzzing
+// Islam - This route is hidden and not mentioned anywhere else, attacker must discover it through fuzzing
 app.get('/debug', (req, res) => {
-    // Itentional vulnerablity: Debug token is hardcoded and exposed in the source code, but it should be securely stored in an environment variable and not sent in the response.
+    // Islam - Intentional vulnerablity: Debug token is hardcoded and exposed in the source code, but it should be securely stored in an environment variable and not sent in the response.
     res.send(`Debug Token: ${DEBUG_TOKEN}`)
 })
 
 app.post('/login', (req, res) => {
-    // Intentional insecure logic: If the override header is detected, the app will bypass authentication
+    // Islam - Intentional insecure logic: If the override header is detected, the app will bypass authentication
     if (req.query.debugToken && req.query.debugToken === DEBUG_TOKEN && req.headers['x-http-method-override']) {
         res.cookie('admin', 'true', { httpOnly: true }); //setting a cookie to simulate admin authentication
         console.log("HTTP Method Override detected. Bypassing authentication.");
         return res.sendFile(__dirname + '/www/admin/secrets.html')
     }
 
-    // If not detected, just login normally
+    // Islam - If not detected, just login normally
     const username = req.body.username;
     const password = req.body.password;
 
@@ -55,6 +55,8 @@ app.get('/logout', (request, response) => {
 app.get('/login', (request, response) => {
     response.sendFile(__dirname + '/www/login.html');
 });
+
+// Islam - superadmin endpoint, the final flag is hidden here
 app.get('/superadmin', (req, res) => {
     if (req.cookies && req.cookies.admin === 'true') {
         return res.send('Superadmin Flag FLAG{superadmin_flag}')
