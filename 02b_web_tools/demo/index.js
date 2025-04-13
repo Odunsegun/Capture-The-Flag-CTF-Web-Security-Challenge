@@ -28,7 +28,7 @@ app.post('/login', (req, res) => {
     const password = req.body.password;
 
     if (username === 'admin' && password === '12345') {
-        response.sendFile(__dirname + '/www/hidden_dashboard.html');
+        res.sendFile(__dirname + '/www/hidden_dashboard.html');
     } else {
         res.status(401).send('Login incorrect');
     }
