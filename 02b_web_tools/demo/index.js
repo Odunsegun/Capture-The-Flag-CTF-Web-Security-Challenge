@@ -43,6 +43,18 @@ app.post('/redeem-vault', (req, res) => {
     }
 });
 
+app.get('/dashboard', (request, response) => {
+    response.sendFile(__dirname + '/www/hidden_dashboard.html');
+});
+app.get('/api/admin/secret-settings.json', (request, response) => {
+    response.sendFile(__dirname + '/www/admin-secrecy.html');
+});
+app.get('/logout', (request, response) => {
+    response.sendFile(__dirname + '/www/logout.html');
+});
+app.get('/login', (request, response) => {
+    response.sendFile(__dirname + '/www/login.html');
+});
 app.get('/superadmin', (req, res) => {
     if (req.cookies && req.cookies.admin === 'true') {
         return res.send('Superadmin Flag FLAG{superadmin_flag}')
@@ -51,5 +63,5 @@ app.get('/superadmin', (req, res) => {
 })
 
 app.listen(port, () => {
-    console.log(`Listening on port ${port}.`)
+    console.log(`Listening on port http://localhost:${port}.`)
 });
