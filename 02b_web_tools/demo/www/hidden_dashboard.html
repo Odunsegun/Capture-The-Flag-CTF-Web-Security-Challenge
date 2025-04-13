@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel | SecureBank</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #2c2c3a);
+      color: #f0f0f0;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #3498db;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 3rem auto;
+      padding: 2rem;
+      background: #222;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    .logout-btn {
+      background-color: #3498db;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: background 0.3s ease;
+      text-decoration: none;
+    }
+
+    .logout-btn:hover {
+      background-color: #2980b9;
+    }
+
+    .hidden-log {
+      font-family: monospace;
+      color: #888;
+      margin-top: 1rem;
+    }
+
+    code {
+      background: #111;
+      padding: 0.2rem 0.4rem;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏦 SecureBank Admin Panel</h1>
+    <button class="logout-btn" onclick="fakeLogout()">Logout</button>
+  </header>
+
+  <div class="container">
+    <h2>🔧 Configuration Settings</h2>
+    <ul>
+      <li>🔐 Auth Token Rotation: <code>Enabled</code></li>
+      <li>📂 Cache Layer: <code>Active</code></li>
+      <li>🧾 Audit Logs: <code>Streaming</code></li>
+      <li>📉 Session Expiry: <code>15m</code></li>
+    </ul>
+
+    <div class="hidden-log">
+      <!-- TEST: VExTRntkZWZhdWx0X2ZsYWd9 -->
+      <!-- (Base64: TLST{default_flag}) -->
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+
+  <script>
+    function fakeLogout() {
+      window.history.pushState({}, "", "/logout");
+      document.body.innerHTML = `
+        <div style="text-align:center; padding-top: 4rem;">
+          <h2>You have been logged out successfully</h2>
+          <p>You may close this page now.</p>
+          <a href="#" onclick="goBack()" class="logout-btn" style="display:inline-block; margin-top:20px;">Back to dashboard</a>
+        </div>
+      `;
+    }
+
+    function goBack() {
+      window.history.back();
+    }
+  </script>
+</body>
+</html>

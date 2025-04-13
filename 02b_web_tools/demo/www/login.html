@@ -11,6 +11,7 @@
         }
         
         body {
+            /* secret-flag: background-image: url("data:flag;base64,RkxBR3tjYWNoZV9zbmVha19jeWJlcnNoZWZfZmxhZ30="); */
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #f5f7fa, #e4e8eb);
             margin: 0;
@@ -154,6 +155,12 @@
             document.querySelector('.login-container').style.opacity = '1';
             document.querySelector('.login-container').style.transform = 'translateY(0)';
         }, 100);
+
+         // False sense of clearing session
+        window.addEventListener("beforeunload", () => {
+        console.log("✅ Session cleared securely."); // Actually does nothing
+    });
     </script>
 </body>
-</html>
+</html>
+

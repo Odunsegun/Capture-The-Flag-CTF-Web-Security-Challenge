@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Settings</title>
+  <style>
+    body {
+      background: #111;
+      color: #0f0;
+      font-family: monospace;
+      padding: 2rem;
+    }
+    .label { font-weight: bold; color: #fff; }
+    .clue { color: #0f0; background: #222; padding: 1rem; margin: 1rem 0; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>🔐 Secret Admin Settings</h1>
+  <p class="label">Fetching cached secret...</p>
+  <div class="clue" id="clue">[ Loading... ]</div>
+
+  <script>
+    caches.open("admin-secret").then(async cache => {
+      const response = await cache.match("/api/admin/secret-settings.json");
+      if (!response) {
+        document.getElementById("clue").innerText = "❌ Not found in cache.";
+        return;
+      }
+
+      const json = await response.json();
+      document.getElementById("clue").innerHTML = `
+        <p><span class="label">Encoded Clue:</span><br><code>Y2lkYl5GREZNQEF6RkRGTUBYL01MCQVcSlAFTURTQAVXQERGTUBBBVFNQAVAS0EFQkpESQVKQwVRTUAFRkRGTUAFRk1ESUlAS0JA</code></p>
+        <p><span class="label">Hint:</span><br>${json.hint}</p>
+        <p>🧠 Decode using XOR 2 key length</p>
+      `;
+    });
+  </script>
+</body>
+</html>
