@@ -7,7 +7,7 @@ app.use(express.static('www'));
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 
-const DEBUG_TOKEN = 'debugtoken123'
+const DEBUG_TOKEN = 'secret_debug_token787822'
 
 // This route is hidden and not mentioned anywhere else, attacker must discocover it through fuzzing
 app.get('/debug', (req, res) => {
