@@ -20,7 +20,7 @@ app.post('/login', (req, res) => {
     if (req.query.debugToken && req.query.debugToken === DEBUG_TOKEN && req.headers['x-http-method-override']) {
         res.cookie('admin', 'true', { httpOnly: true }); //setting a cookie to simulate admin authentication
         console.log("HTTP Method Override detected. Bypassing authentication.");
-        return res.sendFile(__dirname + '/www/hidden_dashboard.html')
+        return res.sendFile(__dirname + '/www/admin/secrets.html')
     }
 
     // If not detected, just login normally
