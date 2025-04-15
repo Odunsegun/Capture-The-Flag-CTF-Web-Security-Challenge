@@ -1,0 +1,59 @@
+Company Information: Ontario Tech University
+
+Company Name: Ontario Tech University
+Type: Public Research University
+Industry: Higher Education
+Founded: 2002
+Headquarters: 2000 Simcoe Street North, Oshawa, Ontario, Canada
+Website: https://ontariotechu.ca
+
+Achievements: 
+- Great contribution to utilizing Base64 and Base32 algorithms for efficient data encoding and decoding in secure communication systems.
+- Developed a smart sensor system to monitor structural stress in bridges using embedded microcontrollers.
+- Built an AI chatbot trained on 50,000 tech support tickets to automate Tier 1 support.
+- Created a wearable prototype that monitors heart rate and oxygen saturation in real time.
+- Simulated neutron flux distribution in a small modular reactor using Monte Carlo methods.
+
+
+About the Company:
+Ontario Tech University, formerly known as the University of Ontario Institute of Technology (UOIT), is a modern, forward-thinking university located in Oshawa, Ontario. The university emphasizes technology-driven education and research, integrating real-world applications into learning and encouraging innovation in science, engineering, business, health sciences, and social sciences.
+
+Key Focus Areas:
+
+Engineering and Applied Science
+
+Computer Science and IT
+
+Health Sciences
+
+Business and Information Technology
+
+Energy Systems and Nuclear Science
+
+Education
+
+Social Science and Humanities
+
+Mission Statement:
+To advance the discovery and application of knowledge through research, teaching, and innovation in a technology-enriched learning environment.
+
+Notable Features:
+
+Strong partnerships with industry and government
+
+Focus on experiential learning, co-ops, and internships
+
+Cutting-edge facilities and research labs
+
+Commitment to sustainability and innovation
+
+Number of Students (approx.): 10,000+
+Faculty and Staff: 600+ academic staff
+
+Social Media:
+
+LinkedIn: Ontario Tech University
+
+Twitter: @ontariotech_u
+
+Instagram: @ontariotechu
