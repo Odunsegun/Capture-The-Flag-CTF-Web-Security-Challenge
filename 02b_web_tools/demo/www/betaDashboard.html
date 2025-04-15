@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Finder</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            /* secret: background-image: url("data:flag;base64,RkxBRw=="); */
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .login-btn {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .login-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .search-container {
+            padding: 40px 50px;
+            background-color: #3498db;
+            text-align: center;
+        }
+        
+        .search-title {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        
+        .search-bar {
+            width: 60%;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 30px;
+            gap: 25px;
+        }
+        
+        .card {
+            width: 400px;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            height: 180px;
+            background: linear-gradient(45deg, #3498db, #2c3e50);
+            position: relative;
+        }
+        
+        .card-logo {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #2c3e50;
+            
+        
+        }
+
+        
+        .card-body {
+            padding: 20px;
+        }
+        
+        
+        .feature-icon {
+            margin-right: 10px;
+            color: #3498db;
+        }
+        
+        .apply-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .apply-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+            
+            .search-container {
+                padding: 30px 20px;
+            }
+            
+            .search-bar {
+                width: 90%;
+            }
+            
+            .cards-container {
+                padding: 20px 10px;
+            }
+            
+            .card {
+                width: 100%;
+
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">CreditCardFinder</div>
+    </header>
+    
+    <div class="search-container">
+    </div>
+
+    <div class="cards-container" id="cards-container">
+        <!-- Cards will be loaded here dynamically -->
+    </div>
+
+    <script>
+        // Function to create a card element from card data
+        function createCardElement(card) {
+            const cardElement = document.createElement('div');
+            cardElement.className = 'card';
+            
+            // Set gradient background if specified, otherwise use default
+            const headerStyle = card.gradient 
+                ? `style="background: linear-gradient(45deg, ${card.gradient});"`
+                : '';
+            
+            cardElement.innerHTML = `
+                <div class="card-header" ${headerStyle}>
+                    <div class="card-logo">${card.logo}</div>
+                </div>
+                <div class="card-body">
+                    <p><strong>Company Card Holder:</strong> ${card.name}<p>
+                    <p><strong>Card Number:</strong> ${card.cardNumber}</p>
+                    <p><strong>Expiry:</strong> ${card.Exp}</p>
+                    <p><strong>CVV:</strong> ${card.cvv}</p>
+
+
+                </div>
+            `;
+            
+            return cardElement;
+        }
+    
+        // Function to load cards 
+        async function loadCards() {
+            const cards = [
+                {
+                    "name": "Ontario Tech University",
+                    "logo": "VISA",
+                    "cardNumber": "4111 1111 1111 1337",
+                    "Exp": "04/28",
+                    "cvv" : "999",
+                }
+            ];
+    
+            const container = document.getElementById('cards-container');
+            
+            // Clear existing cards
+            container.innerHTML = '';
+            
+            // Create and append card elements
+            cards.forEach(card => {
+                const cardElement = createCardElement(card);
+                container.appendChild(cardElement);
+            });
+        }
+    
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCards();
+        });
+    </script>
+    
+</body>
+</html>
+
+
+
+<!-- <body>
+    <h1>💳 Internal Dev Dashboard - Confidential</h1>
+    <div class="card">
+        <p><strong>Company Card Holder:</strong> Ontario Tech University</p>
+        <p><strong>Card Number:</strong> 4111 1111 1111 1337</p>
+        <p><strong>Expiry:</strong> 04/28</p>
+        <p><strong>CVV:</strong> 999</p>
+    </div>
+</body> -->
+

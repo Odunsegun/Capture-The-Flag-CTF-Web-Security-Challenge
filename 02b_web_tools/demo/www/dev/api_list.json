@@ -1,0 +1,16 @@
+{
+    "dev_apis" : [
+        {
+            "name" : "payment",
+            "description" : "This is the payment API",
+            "url" : "/devPayment",
+            "IP" : "VDI1MFlYSnBieTVVWldOb0xsVnVhWFpsY25OcGRIaz0="
+        },
+        {
+            "name" : "dashboard",
+            "description" : "This is the user dashboard API",
+            "url" : "/devDashboard",
+            "IP" : "VDI1MFlYSnBieTVVWldOb0xsVnVhWFpsY25OcGRIaz0="
+        }
+    ]
+}
