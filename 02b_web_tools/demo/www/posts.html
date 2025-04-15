@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Community - Credit Card Finder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        
+        header {
+            background-color: #3a3a3a;
+            color: white;
+            padding: 10px 0;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        nav ul li a.active {
+            font-weight: bold;
+        }
+        
+        .hero {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        
+        .post-container {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: white;
+        }
+        
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .post-author {
+            font-weight: bold;
+        }
+        
+        .post-date {
+            color: #777;
+        }
+        
+        .post-title {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .post-content {
+            line-height: 1.5;
+        }
+        
+        .deleted-notice {
+            background-color: #ffeeee;
+            padding: 8px;
+            border-left: 4px solid #ff6666;
+            margin-top: 10px;
+        }
+        
+        #debug-controls {
+            display: none;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border: 1px dashed #ccc;
+        }
+        
+        .verify-container {
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: white;
+        }
+        
+        .verify-container input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .verify-container button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        
+        .verify-container button:hover {
+            background-color: #2980b9;
+        }
+        
+        .success-message {
+	    color: #2ecc71;
+	    font-weight: bold;
+	    margin-top: 10px;
+	    font-size: 1.1em;
+	    padding: 10px;
+	    background-color: #e8f8e8;
+	    border-radius: 5px;
+	    border-left: 5px solid #2ecc71;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Credit Card Finder</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="posts.html" class="active">Community</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>User Community</h1>
+            <p>Share your experiences and connect with other cardholders.</p>
+        </section>
+
+        <section class="container">
+            <h2>Recent Posts</h2>
+            <!-- Posts will be loaded here dynamically -->
+            <div id="posts-container"></div>
+
+            <!-- Debug panel that's hidden by default -->
+            <div id="debug-controls">
+                <h3>Developer Controls</h3>
+                <p>These controls are for development purposes only.</p>
+                <label>
+                    <input type="checkbox" id="show-deleted"> 
+                    Show deleted posts
+                </label>
+                <button id="apply-filters">Apply</button>
+            </div>
+            <!-- Hint: Try /posts.html?debug=true to see developer options -->
+            
+            <!-- Card Verification Module -->
+            <div class="verify-container">
+                <h3>Verify Card</h3>
+                <p>Enter your card details to verify validity:</p>
+                <input type="text" id="card-input" placeholder="Enter card number (e.g., 1234 5678 9012 3456)" maxlength="19">
+                <button id="verify-btn">Verify Card</button>
+                <div id="verify-result"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Function to load and display posts
+        async function loadPosts() {
+            try {
+                // By default, show only non-deleted posts
+                let url = '/api/community/posts';
+                
+                // Check if debug mode is enabled via URL parameter
+                const urlParams = new URLSearchParams(window.location.search);
+                const debugMode = urlParams.get('debug') === 'true';
+                
+                // Show debug controls if in debug mode
+                if (debugMode) {
+                    document.getElementById('debug-controls').style.display = 'block';
+                    
+                    // If show deleted checkbox is checked, use the special endpoint
+                    if (document.getElementById('show-deleted').checked) {
+                        url = '/api/community/all-posts?debug=true';
+                    }
+                }
+                
+                // Fetch posts from the server
+                const response = await fetch(url);
+                
+                // Handle errors
+                if (!response.ok) {
+                    throw new Error('Failed to fetch posts');
+                }
+                
+                // Parse and display posts
+                const posts = await response.json();
+                const postsContainer = document.getElementById('posts-container');
+                postsContainer.innerHTML = '';
+                
+                // Handle empty response
+                if (posts.length === 0) {
+                    postsContainer.innerHTML = '<p>No posts available.</p>';
+                    return;
+                }
+                
+                // Create HTML for each post
+                posts.forEach(post => {
+                    const postElement = document.createElement('div');
+                    postElement.className = 'post-container';
+                    
+                    let postHTML = `
+                        <div class="post-header">
+                            <span class="post-author">${post.author}</span>
+                            <span class="post-date">${post.date}</span>
+                        </div>
+                        <div class="post-title">${post.title}</div>
+                        <div class="post-content">${post.content}</div>
+                    `;
+                    
+                    // Show moderation notice if applicable
+                    if (post.deleted) {
+                        postHTML += `
+                            <div class="deleted-notice">
+                                <strong>This post has been moderated.</strong>
+                                <p>Reason: ${post.deletedReason || 'Content policy violation'}</p>
+                            </div>
+                        `;
+                    }
+                    
+                    postElement.innerHTML = postHTML;
+                    postsContainer.appendChild(postElement);
+                });
+                
+            } catch (error) {
+                console.error('Error loading posts:', error);
+                document.getElementById('posts-container').innerHTML = 
+                    '<p>Error loading posts. Please try again later.</p>';
+            }
+        }
+        
+        // Load posts when page loads
+        document.addEventListener('DOMContentLoaded', loadPosts);
+
+        // Apply filters button click handler
+        const applyButton = document.getElementById('apply-filters');
+        if (applyButton) {
+            applyButton.addEventListener('click', loadPosts);
+        }
+
+        // Card verification functionality
+        document.getElementById('verify-btn').addEventListener('click', function() {
+            const cardInput = document.getElementById('card-input');
+            // MODIFIED: Keep the spaces in the card number
+            const cardNumber = cardInput.value.trim();
+            const resultElement = document.getElementById('verify-result');
+            
+            // MODIFIED: Updated validation to allow spaces
+            const cardNumberNoSpaces = cardNumber.replace(/\s+/g, '');
+            if (!cardNumberNoSpaces || cardNumberNoSpaces.length < 13 || cardNumberNoSpaces.length > 19 || !/^\d+$/.test(cardNumberNoSpaces)) {
+                resultElement.innerHTML = '<div class="error-message">Please enter a valid card number (13-19 digits).</div>';
+                return;
+            }
+            
+            // Luhn algorithm check (card validation) - use version without spaces
+            if (!isValidCardNumber(cardNumberNoSpaces)) {
+                resultElement.innerHTML = '<div class="error-message">Invalid card number. Please check and try again.</div>';
+                return;
+            }
+            
+            // Send to server for verification - WITH spaces intact
+            fetch('/verify-card', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ cardNumber: cardNumber })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    resultElement.innerHTML = `<div class="success-message">${data.message}<br>Flag: ${data.flag}</div>`;
+                    // Clear input after successful verification
+                    cardInput.value = '';
+                } else {
+                    resultElement.innerHTML = `<div class="error-message">${data.message}</div>`;
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                resultElement.innerHTML = '<div class="error-message">Error submitting the card number. Please try again later.</div>';
+            });
+        });
+
+        // Function to validate card number using Luhn algorithm
+        function isValidCardNumber(cardNumber) {
+            // Implement Luhn algorithm
+            let sum = 0;
+            let shouldDouble = false;
+            
+            // Loop through values starting from the rightmost digit
+            for (let i = cardNumber.length - 1; i >= 0; i--) {
+                let digit = parseInt(cardNumber.charAt(i));
+                
+                if (shouldDouble) {
+                    digit *= 2;
+                    if (digit > 9) {
+                        digit -= 9;
+                    }
+                }
+                
+                sum += digit;
+                shouldDouble = !shouldDouble;
+            }
+            
+            // If the sum is a multiple of 10, the number is valid
+            return (sum % 10) === 0;
+        }
+
+        // Format card number as user types (add spaces)
+        document.getElementById('card-input').addEventListener('input', function(e) {
+            const input = e.target;
+            let value = input.value.replace(/\s+/g, '');
+            
+            // Add space after every 4 digits
+            if (value.length > 0) {
+                value = value.match(new RegExp('.{1,4}', 'g')).join(' ');
+            }
+            
+            input.value = value;
+        });
+    </script>
+</body>
+</html>

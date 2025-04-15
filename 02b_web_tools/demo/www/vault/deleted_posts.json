@@ -1,0 +1,51 @@
+[
+  {
+    "id": "post-123",
+    "author": "Ava Smith",
+    "title": "My New Credit Card",
+    "content": "Just got my new Platinum card! So excited to use the premium travel benefits.",
+    "date": "2025-02-15",
+    "deleted": false
+  },
+  {
+    "id": "post-124",
+    "author": "John Davis",
+    "title": "Business Trip Expenses",
+    "content": "Reminder to submit expenses from last trip. Use company card ending in 4242.",
+    "date": "2025-03-01",
+    "deleted": false
+  },
+  {
+    "id": "post-125",
+    "author": "Admin User",
+    "title": "TEST POST - REMOVE BEFORE DEPLOYMENT",
+    "content": "Testing the card validation system with test number: 4444 3333 2222 1111. This post should be deleted.",
+    "date": "2025-04-06",
+    "deleted": true,
+    "deletedReason": "Contains sensitive information"
+  },
+  {
+    "id": "post-126",
+    "author": "Maria Rodriguez",
+    "title": "Student Card Question",
+    "content": "Has anyone used the Student Starter card for international purchases? Do they charge extra fees?",
+    "date": "2025-03-15",
+    "deleted": false
+  },
+  {
+    "id": "post-127",
+    "author": "Thomas Wilson",
+    "title": "Cash Back Features",
+    "content": "Just a reminder that the Everyday Cash card gives 5% back on all grocery purchases this month!",
+    "date": "2025-04-01",
+    "deleted": false
+  },
+  {
+    "id": "post-128",
+    "author": "Sarah Lee",
+    "title": "Platinum Card Benefits",
+    "content": "I just used the airport lounge access benefit for the first time. Totally worth the annual fee!",
+    "date": "2025-04-05",
+    "deleted": false
+  }
+]
