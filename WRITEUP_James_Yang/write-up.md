@@ -1,5 +1,8 @@
 # Cache-Based CTF Challenge
 
+**Write up by:** James Yang 100838500  
+**Author of the challenge:** Odunaiya Israel 100825216
+
 ## 1. Log in as Admin(doesn’t have to be admin)
 
 ```
