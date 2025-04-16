@@ -12,7 +12,7 @@
 
 ● This triggers the JavaScript that stores a sensitive admin-only JSON file (/api/admin/secret-settings.json) in the browser's Cache Storage under the cache name admin-secret.
 ```
-![Alt text](/images/1.png)
+![Alt text](images/1.png)
 
 ## 2. Log out
 
